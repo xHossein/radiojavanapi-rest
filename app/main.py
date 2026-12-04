@@ -1,10 +1,12 @@
 from importlib.metadata import PackageNotFoundError, version
 
+import uvicorn
 from fastapi import FastAPI
 
 from app import __version__
 from app.errors import install_handlers
 from app.routers import browse, media, people, playlists, search
+from app.settings import get_settings
 
 try:
     LIBRARY_VERSION: str = version("radiojavanapi")
@@ -40,3 +42,9 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
+
+
+def run() -> None:
+    """Serve the app using RJ_REST_HOST / RJ_REST_PORT."""
+    settings = get_settings()
+    uvicorn.run("app.main:app", host=settings.host, port=settings.port)
