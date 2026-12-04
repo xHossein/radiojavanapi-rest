@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    image: ${RJ_REST_IMAGE:-radiojavanapi-rest:dev}
+
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+
+    environment:
+      RJ_REST_HOST: "0.0.0.0"
+      RJ_REST_PORT: "8000"
+      RJ_REST_REQUEST_TIMEOUT: "30"
+      RJ_REST_RATE_LIMIT_PER_MINUTE: "0"
+      # RJ_REST_API_KEY: "secret"
+
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
