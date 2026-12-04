@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     api_key: str | None = None
     rate_limit_per_minute: int = 60
 
+    host: str = "127.0.0.1"
+    port: int = 8000
+
 
 @lru_cache
 def get_settings() -> Settings:
